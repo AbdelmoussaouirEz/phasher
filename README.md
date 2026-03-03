@@ -70,7 +70,7 @@ pip install -r requirements.txt
 ## Usage
 
 ```bash
-python phasher.py
+python run.py
 ```
 
 ```
@@ -253,15 +253,24 @@ Tested on ~75,000 thumbnail images (mixed PNG/JPG, ~200x150 avg):
 
 ```
 phasher/
-├── phasher.py          # CLI tool (single file, no deps beyond pip)
+├── __init__.py
+├── __main__.py          # entry point (python -m phasher)
+├── config.py            # constants and defaults
+├── ui.py                # terminal I/O (rich / plain fallback)
+├── hashing.py           # pHash computation + cache
+├── hamming.py           # vectorized Hamming distance engine
+├── union_find.py        # Union-Find data structure
+├── commands/
+│   ├── search.py        # [1] search similar
+│   ├── duplicates.py    # [2] find duplicates
+│   ├── cluster.py       # [3] cluster images
+│   ├── sort.py          # [4] similarity sort
+│   ├── match.py         # [5] folder vs folder
+│   ├── classify.py      # [6] multi-folder classify
+│   ├── overlap.py       # [7] cross-folder overlap
+│   └── cache.py         # [8] compute hashes / [9] cache stats
 ├── requirements.txt
-├── assets/                # README diagrams
-│   ├── banner.png
-│   ├── features.png
-│   ├── phash_pipeline.png
-│   ├── hamming_distance.png
-│   ├── performance.png
-│   └── workflow.png
+├── assets/              # README diagrams
 ├── .gitignore
 ├── LICENSE
 └── README.md
